@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>HO-LI-DAY</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* System font stacks */
+:root {
+  --font-en: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-zh: 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Heiti TC', sans-serif;
+  --font-body: 'Jost', 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-deco: 'Cormorant Garamond', serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --gold: #B8924A;
+  --gold-light: #E8D5A3;
+  --dark: #1C1812;
+  --cream: #FAF8F4;
+  --white: #FFFFFF;
+  --text: #2d2820;
+  --muted: #8a7e6e;
+  --border: #E8E0D0;
+  --nav-h: 64px;
+  /* itinerary card vars */
+  --bg: #F5F0E8;
+  --card-bg: rgba(255,252,248,0.95);
+  --text-primary: #1c1712;
+  --text-secondary: #6b5f52;
+  --text-muted-card: #a8998a;
+  --radius-card: 24px;
+  --radius-img: 18px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-img: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background: var(--white); /* 直接使用白色底 */
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── PHOTO BACKGROUND (已改純白底，保留結構空值) ── */
+.bg-fixed-photo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--white);
+}
+
+/* ── 固定頂部微透磨砂材質 Header ── */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 300;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(160%) brightness(1.02);
+  -webkit-backdrop-filter: blur(20px) saturate(160%) brightness(1.02);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.90);
+  border-bottom-color: rgba(184, 146, 74, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.header-logo-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.header-logo-img {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(28,24,18,0.12);
+}
+.header-title {
+  font-family: var(--font-body);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: #1C1812;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  z-index: 310;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+.hamburger-btn:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+.hamburger-line {
+  width: 22px;
+  height: 1.5px;
+  background-color: var(--dark);
+  border-radius: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.hamburger-btn.open .line1 { transform: translateY(6.5px) rotate(45deg); }
+.hamburger-btn.open .line2 { opacity: 0; }
+.hamburger-btn.open .line3 { transform: translateY(-6.5px) rotate(-45deg); }
+
+.dropdown-menu {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border-bottom: 1px solid rgba(184, 146, 74, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  z-index: 290;
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.dropdown-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pill-nav-btn {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 14px 24px;
+  text-align: center;
+  width: 100%;
+  transition: background 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pill-nav-btn:hover {
+  background: rgba(184, 146, 74, 0.06);
+  color: var(--gold);
+}
+.pill-nav-btn.active {
+  color: var(--gold);
+  font-weight: 700;
+  background: rgba(184, 146, 74, 0.04);
+}
+
+.dropdown-lang-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+.plt-opt {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: rgba(44,34,24,0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+.plt-opt.active {
+  background: var(--dark);
+  color: #fff;
+}
+
+/* ── INTRO ── */
+.intro {
+  text-align: center;
+  padding: clamp(110px, 16vw, 140px) 24px clamp(40px, 8vw, 72px);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.intro-headline {
+  font-family: var(--font-en);
+  font-size: clamp(22px, 4.5vw, 40px);
+  font-weight: 600;
+  color: #1C1812;
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto 14px;
+}
+.gold-line {
+  width: 44px; height: 1px;
+  background: var(--gold);
+  margin: 28px auto 0;
+}
+
+/* ── ATTRACTION CARDS ── */
+.cards-section { padding: 1rem 1.5rem 4rem; position: relative; z-index: 1; }
+.cards-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+@media (min-width: 650px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; } }
+@media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+
+.attraction-card { 
+  background: #ffffff; 
+  border-radius: 28px; 
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(80,65,45,0.08), 0 4px 12px rgba(0,0,0,0.04); 
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s ease; 
+  width: 100%;
+}
+.attraction-card:hover { 
+  transform: translateY(-6px) scale(1.005); 
+  box-shadow: 0 20px 40px rgba(80,65,45,0.12), 0 6px 16px rgba(0,0,0,0.06); 
+}
+
+.ac-image-section { 
+  position: relative; 
+  height: 480px; 
+  border-radius: 18px; 
+  overflow: hidden; 
+}
+.ac-image-section img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  display: block; 
+}
+
+.glass-panel {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  padding: 24px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 20%, black 45%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 20%, black 45%);
+  background: linear-gradient(to bottom,
+    rgba(20,14,6,0) 0%,
+    rgba(20,14,6,0.32) 25%,
+    rgba(20,14,6,0.65) 65%,
+    rgba(20,14,6,0.80) 100%
+  );
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.glass-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.95);
+  width: fit-content;
+  margin-bottom: 4px;
+}
+.glass-tag svg { width: 12px; height: 12px; fill: currentColor; }
+
+.glass-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(40,30,15,0.3);
+}
+.glass-name em {
+  font-family: var(--font-body);
+  font-style: normal;
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+.glass-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+
+.glass-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.02em;
+  min-width: 0;
+}
+.location-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.location svg { width: 13px; height: 13px; stroke: rgba(255,255,255,0.75); fill: none; flex-shrink: 0; }
+
+.ac-dir-btn { 
+  background: rgba(255,255,255,0.95);
+  color: #2e2820;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ac-dir-btn:hover { transform: scale(1.05); background: #fff; }
+
+/* ── SECTION PAGES ── */
+.info-section { display: none; padding: 100px clamp(16px, 5vw, 80px) 60px; max-width: 1300px; margin: 0 auto; min-height: 60vh; position: relative; z-index: 1; }
+.info-section.visible { display: block; }
+
+/* ════════════════════════════════════════════
+   交通卡片 — 3D 毛玻璃升級版
+   ════════════════════════════════════════════ */
+.transport-grid {
+  display: flex; flex-direction: column; gap: 28px;
+  max-width: 860px; margin: 0 auto; width: 100%;
+}
+
+/* 卡片容器：立體感底層 */
+.transport-card-merged {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 36px);
+  /* 立體多層陰影 */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 -1px 0 rgba(0,0,0,0.04) inset,
+    0 2px 4px rgba(0,0,0,0.04),
+    0 8px 24px rgba(0,0,0,0.07),
+    0 24px 48px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column; gap: 22px;
+  width: 100%;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+}
+.transport-card-merged:hover {
+  transform: translateY(-4px) scale(1.005);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 -1px 0 rgba(0,0,0,0.04) inset,
+    0 4px 8px rgba(0,0,0,0.05),
+    0 16px 40px rgba(0,0,0,0.10),
+    0 40px 64px rgba(0,0,0,0.07);
+}
+
+/* 卡片標頭標籤 */
+.card-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(184,146,74,0.09);
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 999px;
+  padding: 4px 12px 4px 10px;
+  margin-bottom: 14px;
+}
+.card-section-label svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.flight-combo-segment { display: flex; flex-direction: column; gap: 14px; }
+
+.flight-block-title {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flight-block-title svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--gold); }
+
+/* 航班核心排版 */
+.flight-leg {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; gap: 12px;
+  background: rgba(245,240,232,0.55);
+  border-radius: 16px;
+  padding: 16px 20px;
+  border: 1px solid rgba(232,224,208,0.7);
+}
+.airport { text-align: center; flex-shrink: 0; min-width: 72px; }
+.airport-code {
+  font-family: var(--font-body);
+  font-size: clamp(24px, 4.5vw, 30px);
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.airport-time {
+  font-size: 13px; color: var(--muted);
+  margin-top: 4px; line-height: 1.5; white-space: nowrap;
+  font-weight: 500;
+}
+.airport-time small {
+  font-size: 11px; opacity: 0.75;
+  display: block; letter-spacing: 0.04em;
+}
+
+/* 航班導引線 */
+.flight-line {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 0 12px; position: relative;
+}
+.flight-airline {
+  font-size: 12px; font-weight: 600; color: var(--gold);
+  letter-spacing: 0.1em; margin-bottom: 6px; white-space: nowrap;
+  background: rgba(184,146,74,0.1);
+  padding: 2px 10px; border-radius: 999px;
+}
+.flight-arrow {
+  display: flex; align-items: center; width: 100%;
+  position: relative; height: 1px;
+  background: linear-gradient(90deg, #c8bfb0, #B8924A55, #c8bfb0);
+}
+.flight-arrow::before {
+  content: '✈';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  color: var(--gold);
+  background: rgba(245,240,232,0.55);
+  padding: 0 4px;
+  line-height: 1;
+}
+.flight-arrow::after {
+  content: ""; position: absolute; right: 0; top: -3px;
+  width: 7px; height: 7px;
+  border-top: 1.5px solid #B8924A; border-right: 1.5px solid #B8924A;
+  transform: rotate(45deg);
+}
+.flight-duration {
+  font-size: 11px; color: var(--muted); margin-top: 6px;
+  letter-spacing: 0.08em; font-weight: 500;
+}
+
+/* 轉機提醒膠囊 */
+.transfer-divider-pill {
+  align-self: center;
+  background: rgba(255,248,237,0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px dashed rgba(240,216,154,0.9);
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-size: 13px; font-weight: 500;
+  color: #7A5C1A;
+  display: flex; align-items: center; gap: 8px;
+  margin: 2px 0;
+  box-shadow: 0 2px 8px rgba(184,146,74,0.08);
+}
+.transfer-divider-pill svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--gold); }
+
+/* 境內移動列表 */
+.train-segment-block {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(245,240,232,0.5);
+  border: 1px solid rgba(232,224,208,0.6);
+  transition: background 0.2s, transform 0.2s;
+}
+.train-segment-block:hover {
+  background: rgba(245,240,232,0.85);
+  transform: translateX(3px);
+}
+.train-icon-wrap {
+  width: 36px; height: 36px;
+  background: none;
+  border-radius: 0;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: none;
+}
+.train-route {
+  font-family: var(--font-body);
+  font-size: 15px; font-weight: 600; color: var(--dark);
+  letter-spacing: 0.02em;
+}
+.train-meta {
+  font-size: 12px; color: var(--muted);
+  margin-top: 2px; letter-spacing: 0.04em;
+}
+.train-time-main {
+  font-family: var(--font-en);
+  font-size: 15px; font-weight: 700; color: var(--dark);
+  letter-spacing: 0.04em;
+}
+.train-time-sub {
+  font-size: 11px; color: var(--muted);
+  margin-top: 2px; text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .transport-grid { padding: 0 4px; }
+  .flight-leg { gap: 6px; padding: 12px 14px; }
+  .airport-code { font-size: 26px; }
+  .flight-line { padding: 0 6px; }
+  .transfer-divider-pill { align-self: stretch; text-align: center; justify-content: center; font-size: 12px; padding: 8px 12px; }
+}
+
+/* ════════════════════════════════════════════
+   住宿卡片 — 3D 毛玻璃升級版
+   ════════════════════════════════════════════ */
+.hotel-grid {
+  display: grid; grid-template-columns: 1fr; gap: 22px;
+}
+@media (min-width: 768px) { .hotel-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.hotel-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.04);
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 22px;
+  padding: 0;
+  overflow: hidden;
+  /* 立體多層陰影 */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 -1px 0 rgba(0,0,0,0.04) inset,
+    0 2px 4px rgba(0,0,0,0.04),
+    0 8px 28px rgba(0,0,0,0.08),
+    0 24px 48px rgba(0,0,0,0.05);
+  transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.hotel-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.0) 55%);
+  pointer-events: none; z-index: 0;
+}
+.hotel-card:hover {
+  transform: translateY(-5px) scale(1.008);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 -1px 0 rgba(0,0,0,0.04) inset,
+    0 4px 8px rgba(0,0,0,0.05),
+    0 20px 48px rgba(0,0,0,0.11),
+    0 40px 64px rgba(0,0,0,0.06);
+}
+
+/* 飯店卡片頂部彩帶 */
+.hotel-accent-bar { display: none; }
+
+.hotel-body {
+  position: relative; z-index: 1;
+  flex: 1; padding: clamp(20px, 4vw, 28px);
+  display: flex; flex-direction: column; gap: 0;
+}
+
+/* 城市標籤 */
+.hotel-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.28em; color: var(--gold);
+  text-transform: uppercase;
+  background: rgba(184,146,74,0.09);
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.hotel-name {
+  font-family: var(--font-en);
+  font-size: 20px; font-weight: 700; color: var(--dark);
+  margin-bottom: 6px; line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hotel-addr {
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 12px; letter-spacing: 0.02em;
+  line-height: 1.6;
+  display: flex; align-items: flex-start; gap: 5px; flex-wrap: wrap;
+}
+
+.hotel-map-btn {
+  display: inline-flex;
+  align-items: center; gap: 6px;
+  background: rgba(184,146,74,0.1);
+  color: var(--gold); text-decoration: none;
+  font-size: 12px; font-weight: 700; font-family: var(--font-body);
+  padding: 8px 16px 8px 12px; border-radius: 10px;
+  border: 1px solid rgba(184,146,74,0.3);
+  letter-spacing: 0.04em; white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  margin-bottom: 18px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 40px;
+  box-shadow: 0 2px 8px rgba(184,146,74,0.1);
+  width: fit-content;
+}
+.hotel-map-btn:hover {
+  background: rgba(184,146,74,0.18);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184,146,74,0.18);
+}
+
+/* 入退住日期區 */
+.hotel-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: rgba(245,240,232,0.6);
+  border: 1px solid rgba(232,224,208,0.7);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: auto;
+}
+
+.hotel-date-item { display: flex; flex-direction: column; gap: 3px; }
+
+.hotel-date-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hotel-date-val {
+  font-size: 13px; font-weight: 600; color: var(--dark);
+  line-height: 1.3;
+}
+
+/* ── 響應式補強：平板 / 電腦 ── */
+@media (min-width: 768px) {
+  .transport-grid { gap: 32px; }
+  .transport-card-merged { padding: 32px 36px; }
+  .flight-leg { padding: 18px 28px; }
+  .hotel-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .hotel-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .transport-grid { max-width: 800px; }
+}
+/* 手機小螢幕 */
+@media (max-width: 480px) {
+  .flight-leg { padding: 12px 12px; gap: 6px; }
+  .airport-code { font-size: 22px; }
+  .flight-line { padding: 0 4px; }
+  .hotel-dates { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 12px; }
+  .card-section-label { font-size: 10px; padding: 3px 10px; }
+  .transport-card-merged { padding: 18px 16px; gap: 16px; }
+  .train-segment-block { padding: 10px 12px; gap: 10px; }
+}
+
+/* ── Unified Map Pin Icon Button ── */
+.itin-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(184,146,74,0.08);
+  color: var(--gold); text-decoration: none;
+  font-size: 11px; font-weight: 600; font-family: var(--font-body);
+  padding: 4px 8px 4px 6px; border-radius: 6px;
+  border: 1px solid rgba(184,146,74,0.25);
+  letter-spacing: 0.02em; white-space: nowrap; flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s; margin-left: 4px;
+}
+.itin-map-btn:hover { background: rgba(184,146,74,0.15); border-color: var(--gold); }
+
+/* ── ITINERARY ── */
+.itinerary-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding-bottom: 3rem; }
+@media (min-width: 600px) { .itinerary-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .itinerary-grid { grid-template-columns: repeat(3, 1fr); } }
+.itin-card { background: var(--card-bg);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-radius: var(--radius-card); overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 20px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.28s ease;
+  will-change: transform;
+  border: 1px solid rgba(0,0,0,0.03);
+  position: relative;
+}
+.itin-card:hover { transform: translateY(-6px); box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 12px 30px rgba(0,0,0,0.08); }
+
+.itin-transit-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0,0,0,0.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 4px 9px 4px 7px;
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,0.90);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.itin-transit-pill svg { width: 11px; height: 11px; opacity: 0.85; }
+.itin-card-img { position: relative; height: 180px; margin: 10px 10px 0; border-radius: var(--radius-img); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); flex-shrink: 0; }
+.itin-card-img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.itin-card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,2,0.6) 0%, rgba(10,6,2,0.0) 50%); }
+.itin-card-img-label { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+.itin-day-badge { font-family: var(--font-en); font-weight: 700; color: #fff; line-height: 1.2; text-shadow: 0 1px 6px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 3px; }
+.itin-day-badge .badge-day { display: block; white-space: nowrap; letter-spacing: 0.06em; font-size: clamp(26px, 5.5vw, 36px); }
+.itin-day-badge .badge-date { display: block; font-family: var(--font-body); font-size: clamp(13px, 3vw, 16px); font-weight: 500; color: rgba(255,255,255,0.95); letter-spacing: 0.03em; line-height: 1.3; white-space: nowrap; }
+.itin-day-badge span { display: block; font-family: var(--font-body); font-size: clamp(11px, 2.4vw, 14px); font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.04em; margin-top: 1px; white-space: nowrap; }
+.itin-card-body { padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.itin-section-title { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted-card); font-weight: 600; margin-bottom: 5px; }
+.itin-spots-list { display: flex; flex-direction: column; gap: 6px; }
+.itin-spot-item { display: flex; align-items: flex-start; gap: 8px; }
+.itin-spot-num { width: 22px; height: 22px; border-radius: 50%; background: #f5ede0; color: #8c6d3f; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-family: var(--font-body); }
+.itin-spot-info { flex: 1; min-width: 0; }
+.itin-spot-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.itin-spot-name { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+.itin-spot-meta { font-family: var(--font-body); font-size: 12px; color: var(--text-muted-card); margin-top: 1px; }
+.itin-divider { height: 1px; background: #eee; }
+.itin-meals-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.itin-meal-chip { display: flex; align-items: center; gap: 4px; background: #faf7f3; border: 1px solid #eee; border-radius: 20px; padding: 4px 10px 4px 7px; font-family: var(--font-body); font-size: 12px; color: var(--text-secondary); }
+
+.itin-info-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.itin-info-chip { display: flex; align-items: center; gap: 5px; background: #f8f8f8; border-radius: 8px; padding: 5px 10px; font-family: var(--font-body); font-size: 12px; color: var(--text-secondary); }
+.itin-info-chip svg { width: 12px; height: 12px; flex-shrink: 0; }
+.itin-info-chip.ticket { background: #fef4e8; color: #9a6020; border: 1px solid #f9e2c8; }
+.itin-info-chip.note   { background: #f0ecfa; color: #5a3d9a; border: 1px solid #dcd3f5; }
+
+/* ANIMATIONS */
+@keyframes pageFadeIn {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-in { opacity:0; transform:translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.fade-in.visible { opacity:1; transform:none; }
+.page-animated { animation: pageFadeIn 0.38s cubic-bezier(0.4,0,0.2,1) both; }
+
+.itin-card:hover .itin-card-img-inner { transform: scale(1.03); }
+.itin-card-img-inner { transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); overflow: hidden; width:100%; height:100%; }
+
+/* ── HERO CONTAINER ── */
+.hero-container { margin: 0 auto; max-width: 900px; padding: clamp(100px, 14vw, 140px) clamp(24px, 6vw, 64px) clamp(30px, 5vw, 50px); text-align: center; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+.section-heading { text-align: center; padding: 10px 24px 0; position: relative; z-index: 1; }
+.section-heading h2 { font-family: var(--font-body); font-size: clamp(20px, 3.5vw, 28px); font-weight: 700; color: var(--dark); letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<div class="bg-fixed-photo"></div>
+
+<header class="site-header" id="site-header">
+  <a class="header-logo-pill" onclick="showSection('home'); closeMenu();" role="button" aria-label="首頁">
+    <img src="logo-image.jpg" alt="Logo" class="header-logo-img">
+    <span class="header-title">HO-LI-DAY</span>
+  </a>
+  
+  <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMenu()" aria-label="選單">
+    <div class="hamburger-line line1"></div>
+    <div class="hamburger-line line2"></div>
+    <div class="hamburger-line line3"></div>
+  </button>
+</header>
+
+<nav class="dropdown-menu" id="dropdown-menu">
+  <button class="pill-nav-btn active" id="pnav-home" onclick="showSection('home'); closeMenu();" data-zh="首頁" data-en="Home">首頁</button>
+  <button class="pill-nav-btn" id="pnav-transport" onclick="showSection('transport'); closeMenu();" data-zh="交通" data-en="Transport">交通</button>
+  <button class="pill-nav-btn" id="pnav-hotel" onclick="showSection('hotel'); closeMenu();" data-zh="住宿" data-en="Hotels">住宿</button>
+  <button class="pill-nav-btn" id="pnav-itinerary" onclick="showSection('itinerary'); closeMenu();" data-zh="行程" data-en="Itinerary">行程</button>
+  
+  <div class="dropdown-lang-toggle">
+    <div class="plt-opt active" id="lp-zh" onclick="setLang('zh')">中</div>
+    <div class="plt-opt" id="lp-en" onclick="setLang('en')">EN</div>
+  </div>
+</nav>
+
+<div id="page-home">
+  <div class="hero-container fade-in visible">
+    <p class="eyebrow" data-zh="Explore Poland 2026" data-en="Explore Poland 2026">Explore Poland 2026</p>
+    <h2 class="intro-headline" data-zh="一趟旅程，聯繫了全家的距離。<br>這次，我們一起前往波蘭吧！" data-en="One journey, connecting family across the miles.<br>This time, let's explore Poland together!">一趟旅程，聯繫了全家的距離。<br>這次，我們一起前往波蘭吧！</h2>
+    <div class="gold-line" style="margin-bottom:32px;"></div>
+  </div>
+
+  <div class="section-heading">
+    <h2 data-zh="重點行程" data-en="Highlights">重點行程</h2>
+  </div>
+
+  <section class="cards-section">
+    <div class="cards-grid">
+      
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="auschwitz-birkenau-image.jpg" alt="奧斯威辛集中營" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> 世界遺產" data-en="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> World Heritage"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> 世界遺產</div>
+              <div class="glass-name" data-zh="奧斯威辛－比克瑙集中營" data-en="Auschwitz-Birkenau Memorial">奧斯威辛－比克瑙集中營<em>Auschwitz-Birkenau Memorial</em></div>
+            </div>
+            <p class="glass-desc" data-zh="二戰期間納粹德國最大的滅絕集中營，估計約110萬人在此遇難，是人類歷史上最沉重的記憶之地。" data-en="The largest Nazi extermination camp during WWII, where an estimated 1.1 million people perished — one of history's most solemn memorial sites.">二戰期間納粹德國最大的滅絕集中營，估計約110萬人在此遇難，是人類歷史上最沉重的記憶之地。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>ul. Więźniów 20, Oświęcim</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：08:00 – 18:00" data-en="Hours: 08:00 – 18:00">開放：08:00 – 18:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Auschwitz-Birkenau+Memorial" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="wieliczka_salt_mine-image.jpg" alt="維利奇卡鹽礦" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> 世界遺產" data-en="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> World Heritage"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> 世界遺產</div>
+              <div class="glass-name" data-zh="維利奇卡鹽礦" data-en="Wieliczka Salt Mine">維利奇卡鹽礦<em>Wieliczka Salt Mine</em></div>
+            </div>
+            <p class="glass-desc" data-zh="從 13 世紀一直開採至 2007 年，是全世界最古老且運作最長的鹽礦之一，其地下迷宮般的廊道與鹽雕教堂令人嘆為觀止。" data-en="Operating from the 13th century until 2007, one of the world's oldest and longest-operating salt mines. The underground labyrinth of corridors and salt-carved chapels is breathtaking.">從 13 世紀一直開採至 2007 年，是全世界最古老且運作最長的鹽礦之一，其地下迷宮般的廊道與鹽雕教堂令人嘆為觀止。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>Daniłowicza 10, Wieliczka</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：08:00 – 18:00" data-en="Hours: 08:00 – 18:00">開放：08:00 – 18:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Wieliczka+Salt+Mine" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="malbork-castle-image.jpg" alt="馬爾堡城堡" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> 世界遺產" data-en="<svg viewBox='0 0 24 24'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg> World Heritage"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> 世界遺產</div>
+              <div class="glass-name" data-zh="馬爾堡城堡" data-en="Malbork Castle">馬爾堡城堡<em>Malbork Castle</em></div>
+            </div>
+            <p class="glass-desc" data-zh="全世界最大的磚砌城堡，條頓騎士團的昔日要塞，宏偉的哥德式建築矗立於諾加特河畔，氣勢懾人。" data-en="The world's largest brick castle, former fortress of the Teutonic Knights. Its magnificent Gothic architecture towers above the Nogat River.">全世界最大的磚砌城堡，條頓騎士團的昔日要塞，宏偉的哥德式建築矗立於諾加特河畔，氣勢懾人。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>Starościńska 1, Malbork</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：09:00 – 20:00" data-en="Hours: 09:00 – 20:00">開放：09:00 – 20:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Malbork+Castle" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="st_mary_s_basilica-image.jpg" alt="聖母聖殿" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> 宗教景點" data-en="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> Religious Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 宗教景點</div>
+              <div class="glass-name" data-zh="聖母聖殿" data-en="Bazylika Mariacka, Kraków">聖母聖殿<em>Bazylika Mariacka, Kraków</em></div>
+            </div>
+            <p class="glass-desc" data-zh="每小時整點有號角手從塔頂吹奏，紀念古代守城哨兵，是克拉科夫老城廣場最具代表性的地標。" data-en="Every hour, a trumpeter plays from the tower top to commemorate an ancient watchman, making it the most iconic landmark of Kraków's Old Town Square.">每小時整點有號角手從塔頂吹奏，紀念古代守城哨兵，是克拉科夫老城廣場最具代表性的地標。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>plac Mariacki 5, Kraków</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：11:30 – 18:00" data-en="Hours: 11:30 – 18:00">開放：11:30 – 18:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=St.+Mary's+Basilica+Krakow" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="holy_cross_church-image.jpg" alt="聖十字教堂" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> 宗教景點" data-en="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> Religious Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 宗教景點</div>
+              <div class="glass-name" data-zh="聖十字教堂" data-en="Kościół Świętego Krzyża">聖十字教堂<em>Kościół Świętego Krzyża, Warszawa</em></div>
+            </div>
+            <p class="glass-desc" data-zh="蕭邦的心臟安葬於此，是華沙最具象徵意義的教堂之一，巴洛克建築風格典雅莊重。" data-en="Chopin's heart is entombed here, making it one of Warsaw's most symbolically significant churches, with elegant Baroque architecture.">蕭邦的心臟安葬於此，是華沙最具象徵意義的教堂之一，巴洛克建築風格典雅莊重。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>Krakowskie Przedmieście 3, Warszawa</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：06:00 – 20:00" data-en="Hours: 06:00 – 20:00">開放：06:00 – 20:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Holy+Cross+Church+Warsaw" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-card fade-in">
+        <div class="ac-image-section">
+          <img src="st_mary_s_church-image.jpg" alt="聖母瑪利亞教堂" loading="lazy" />
+          <div class="glass-panel">
+            <div>
+              <div class="glass-tag" data-zh="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> 宗教景點" data-en="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg> Religious Site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 宗教景點</div>
+              <div class="glass-name" data-zh="聖母瑪利亞教堂" data-en="Bazylika Mariacka, Gdańsk">聖母瑪利亞教堂<em>Bazylika Mariacka, Gdańsk</em></div>
+            </div>
+            <p class="glass-desc" data-zh="波羅的海沿岸最大的磚砌教堂，可容納 25,000 名信眾，哥德式鐘塔俯瞰格但斯克古城全景。" data-en="The largest brick church on the Baltic coast, capable of holding 25,000 worshippers. Its Gothic tower overlooks the panorama of Gdańsk's Old Town.">波羅的海沿岸最大的磚砌教堂，可容納 25,000 名信眾，哥德式鐘塔俯瞰格但斯克古城全景。</p>
+            <div class="glass-footer">
+              <div class="location">
+                <div class="location-item"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21s-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-8 12-8 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <span>Podkramarska 5, Gdańsk</span></div>
+                <div class="location-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg> <span data-zh="開放：08:00 – 17:00" data-en="Hours: 08:00 – 17:00">開放：08:00 – 17:00</span></div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=St.+Mary's+Church+Gdansk" target="_blank" rel="noopener" class="ac-dir-btn" data-zh="導航" data-en="Navigate">導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div id="page-transport" style="display:none">
+<div class="info-section visible">
+  <div class="transport-grid">
+    
+    <div class="transport-card-merged">
+      <div class="card-section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span data-zh="去程 · 2026/6/13" data-en="Outbound · 2026/6/13">去程 · 2026/6/13</span>
+      </div>
+      <div class="flight-combo-segment">
+        <div class="flight-block-title">
+          <span data-zh="中華航空 CI81" data-en="China Airlines CI81">中華航空 CI81</span>
+        </div>
+        <div class="flight-leg">
+          <div class="airport">
+            <div class="airport-code">TPE</div>
+            <div class="airport-time">08:20<br><small data-zh="航廈 1" data-en="Terminal 1">航廈 1</small></div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-airline">15h 10m</div>
+            <div class="flight-arrow"></div>
+            <div class="flight-duration" data-zh="直飛" data-en="Non-stop">直飛</div>
+          </div>
+          <div class="airport">
+            <div class="airport-code">LHR</div>
+            <div class="airport-time">16:30<br><small data-zh="航廈 3" data-en="Terminal 3">航廈 3</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer-divider-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span data-zh="轉機時間 1 小時 40 分，立即移往航廈 2" data-en="Transit time 1h 40m — proceed immediately to Terminal 2 upon arrival">轉機時間 1 小時 40 分，立即移往<strong>航廈 2</strong></span>
+      </div>
+
+      <div class="flight-combo-segment">
+        <div class="flight-block-title">
+          <span data-zh="波蘭航空 LO280" data-en="LOT Polish Airlines LO280">波蘭航空 LO280</span>
+        </div>
+        <div class="flight-leg">
+          <div class="airport">
+            <div class="airport-code">LHR</div>
+            <div class="airport-time">18:10<br><small data-zh="航廈 2" data-en="Terminal 2">航廈 2</small></div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-airline">2h 35m</div>
+            <div class="flight-arrow"></div>
+            <div class="flight-duration" data-zh="直飛" data-en="Non-stop">直飛</div>
+          </div>
+          <div class="airport">
+            <div class="airport-code">WAW</div>
+            <div class="airport-time">21:45<br><small data-zh="航廈 A" data-en="Terminal A">航廈 A</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-card-merged">
+      <div class="card-section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><path d="M9 17l-2 4M15 17l2 4"/></svg>
+        <span data-zh="境內移動" data-en="Domestic Travel">境內移動</span>
+      </div>
+      <div class="train-segment-block">
+        <div class="train-icon-wrap"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="1.8"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><circle cx="9" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/></svg></div>
+        <div style="flex:1;min-width:0;">
+          <div class="train-route" data-zh="華沙→克拉科夫" data-en="Warszawa→Kraków">華沙→克拉科夫</div>
+          <div class="train-meta">EIP 1304 · 2026/06/16</div>
+        </div>
+        <div class="train-time" style="text-align:right;flex-shrink:0;">
+          <div class="train-time-main">10:28→13:19</div>
+          <div class="train-time-sub" data-zh="約 2 小時 51 分" data-en="approx. 2h 51m">約 2 小時 51 分</div>
+        </div>
+      </div>
+
+      <div class="train-segment-block">
+        <div class="train-icon-wrap"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div style="flex:1;min-width:0;">
+          <div class="train-route" data-zh="克拉科夫→格但斯克" data-en="Kraków→Gdańsk">克拉科夫→格但斯克</div>
+          <div class="train-meta">Ryanair FR237 · 2026/06/19</div>
+        </div>
+        <div class="train-time" style="text-align:right;flex-shrink:0;">
+          <div class="train-time-main">19:10→20:20</div>
+          <div class="train-time-sub" data-zh="約 1 小時 10 分" data-en="approx. 1h 10m">約 1 小時 10 分</div>
+        </div>
+      </div>
+
+      <div class="train-segment-block">
+        <div class="train-icon-wrap"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="1.8"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16"/><circle cx="9" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/></svg></div>
+        <div style="flex:1;min-width:0;">
+          <div class="train-route" data-zh="格但斯克→華沙" data-en="Gdańsk→Warszawa">格但斯克→華沙</div>
+          <div class="train-meta">EIP 5404 · 2026/06/22</div>
+        </div>
+        <div class="train-time" style="text-align:right;flex-shrink:0;">
+          <div class="train-time-main">12:54→15:31</div>
+          <div class="train-time-sub" data-zh="約 2 小時 37 分" data-en="approx. 2h 37m">約 2 小時 37 分</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-card-merged">
+      <div class="card-section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span data-zh="回程 · 2026/6/23" data-en="Return · 2026/6/23">回程 · 2026/6/23</span>
+      </div>
+      <div class="flight-combo-segment">
+        <div class="flight-block-title">
+          <span data-zh="波蘭航空 LO223" data-en="LOT Polish Airlines LO223">波蘭航空 LO223</span>
+        </div>
+        <div class="flight-leg">
+          <div class="airport">
+            <div class="airport-code">WAW</div>
+            <div class="airport-time">07:15<br><small data-zh="航廈 A" data-en="Terminal A">航廈 A</small></div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-airline">1h 20m</div>
+            <div class="flight-arrow"></div>
+            <div class="flight-duration" data-zh="直飛" data-en="Non-stop">直飛</div>
+          </div>
+          <div class="airport">
+            <div class="airport-code">VIE</div>
+            <div class="airport-time">08:35<br><small data-zh="航廈 3" data-en="Terminal 3">航廈 3</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transfer-divider-pill" style="background:#EFF6FF; border-color:#BFDBFE; color:#1E40AF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#2563EB"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span data-zh="轉機時間：2 小時 50 分（航廈 3 → 1A）" data-en="Transit time: 2h 50m (Terminal 3 → 1A)">轉機時間：2 小時 50 分（航廈 3 → 1A）</span>
+      </div>
+
+      <div class="flight-combo-segment">
+        <div class="flight-block-title">
+          <span data-zh="中華航空 CI64" data-en="China Airlines CI64">中華航空 CI64</span>
+        </div>
+        <div class="flight-leg">
+          <div class="airport">
+            <div class="airport-code">VIE</div>
+            <div class="airport-time">11:25<br><small data-zh="航廈 1A" data-en="Terminal 1A">航廈 1A</small></div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-airline">12h 05m</div>
+            <div class="flight-arrow"></div>
+            <div class="flight-duration" data-zh="直飛" data-en="Non-stop">直飛</div>
+          </div>
+          <div class="airport">
+            <div class="airport-code">TPE</div>
+            <div class="airport-time">05:30+1<br><small data-zh="航廈 1" data-en="Terminal 1">航廈 1</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div id="page-hotel" style="display:none">
+<div class="info-section visible">
+  <div class="hotel-grid">
+  
+  <div class="hotel-card">
+    <div class="hotel-accent-bar"></div>
+    <div class="hotel-body">
+      <div class="hotel-city" data-zh="華沙" data-en="Warszawa">華沙</div>
+      <div class="hotel-name">4th Floor B&amp;B</div>
+      <div class="hotel-addr">
+        <svg style="width:13px;height:13px;flex-shrink:0;margin-top:2px;opacity:0.6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Smolna 16, 01-519 Warszawa
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Smolna+16,+Warszawa" target="_blank" rel="noopener" class="hotel-map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-zh="在地圖上查看" data-en="View on Map">在地圖上查看</span></a>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="入住日期" data-en="Check-in">入住日期</div><div class="hotel-date-val" data-zh="2026/06/13（六）" data-en="2026/06/13 (Sat)">2026/06/13（六）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="退房日期" data-en="Check-out">退房日期</div><div class="hotel-date-val" data-zh="2026/06/16（二）" data-en="2026/06/16 (Tue)">2026/06/16（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">15:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">11:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-accent-bar"></div>
+    <div class="hotel-body">
+      <div class="hotel-city" data-zh="克拉科夫" data-en="Kraków">克拉科夫</div>
+      <div class="hotel-name" data-zh="斯派凱公園古典酒店" data-en="Spycke Park Classic Hotel">斯派凱公園古典酒店</div>
+      <div class="hotel-addr">
+        <svg style="width:13px;height:13px;flex-shrink:0;margin-top:2px;opacity:0.6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        plac Szczepański 2, 31-011 Kraków
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=plac+Szczepański+2,+Kraków" target="_blank" rel="noopener" class="hotel-map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-zh="在地圖上查看" data-en="View on Map">在地圖上查看</span></a>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="入住日期" data-en="Check-in">入住日期</div><div class="hotel-date-val" data-zh="2026/06/16（二）" data-en="2026/06/16 (Tue)">2026/06/16（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="退房日期" data-en="Check-out">退房日期</div><div class="hotel-date-val" data-zh="2026/06/19（五）" data-en="2026/06/19 (Fri)">2026/06/19（五）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">15:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">11:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-accent-bar"></div>
+    <div class="hotel-body">
+      <div class="hotel-city" data-zh="格但斯克" data-en="Gdańsk">格但斯克</div>
+      <div class="hotel-name">Hotel Wolne Miasto</div>
+      <div class="hotel-addr">
+        <svg style="width:13px;height:13px;flex-shrink:0;margin-top:2px;opacity:0.6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Świętego Ducha 2, 80-834 Gdańsk
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Świętego+Ducha+2,+Gdańsk" target="_blank" rel="noopener" class="hotel-map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-zh="在地圖上查看" data-en="View on Map">在地圖上查看</span></a>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="入住日期" data-en="Check-in">入住日期</div><div class="hotel-date-val" data-zh="2026/06/19（五）" data-en="2026/06/19 (Fri)">2026/06/19（五）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="退房日期" data-en="Check-out">退房日期</div><div class="hotel-date-val" data-zh="2026/06/22（一）" data-en="2026/06/22 (Mon)">2026/06/22（一）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">14:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">12:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-accent-bar"></div>
+    <div class="hotel-body">
+      <div class="hotel-city" data-zh="華沙" data-en="Warszawa">華沙</div>
+      <div class="hotel-name">Air Hotel</div>
+      <div class="hotel-addr">
+        <svg style="width:13px;height:13px;flex-shrink:0;margin-top:2px;opacity:0.6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Aleja Krakowska 42, 02-284 Warszawa
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Air+Hotel+Warsaw" target="_blank" rel="noopener" class="hotel-map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-zh="在地圖上查看" data-en="View on Map">在地圖上查看</span></a>
+      <div class="hotel-dates">
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="入住日期" data-en="Check-in">入住日期</div><div class="hotel-date-val" data-zh="2026/06/22（一）" data-en="2026/06/22 (Mon)">2026/06/22（一）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label" data-zh="退房日期" data-en="Check-out">退房日期</div><div class="hotel-date-val" data-zh="2026/06/23（二）" data-en="2026/06/23 (Tue)">2026/06/23（二）</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-in</div><div class="hotel-date-val">14:00</div></div>
+        <div class="hotel-date-item"><div class="hotel-date-label">Check-out</div><div class="hotel-date-val">12:00</div></div>
+      </div>
+    </div>
+  </div>
+  
+  </div>
+</div>
+</div>
+
+<div id="page-itinerary" style="display:none">
+<div class="info-section visible" style="max-width:1300px">
+  <div class="itinerary-grid" id="itin-grid"></div>
+  <p style="text-align:center; margin-top: 32px; font-family: var(--font-body); font-size: 13px; color: var(--muted); letter-spacing: 0.04em;" data-zh="＊ 以上照片均為 AI 生成，僅供參考" data-en="* All photos are AI-generated for reference only.">＊ 以上照片均為 AI 生成，僅供參考</p>
+</div>
+</div>
+
+<script>
+/* ── Global lang state ── */
+let currentLang = 'zh';
+
+/* ── 漢堡選單控制開關 ── */
+function toggleMenu() {
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('dropdown-menu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+
+function closeMenu() {
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('dropdown-menu');
+  btn.classList.remove('open');
+  menu.classList.remove('open');
+}
+
+/* ── Language switch ── */
+window.setLang = function(l) {
+  currentLang = l;
+  document.getElementById('lp-zh').classList.toggle('active', l === 'zh');
+  document.getElementById('lp-en').classList.toggle('active', l === 'en');
+
+  document.querySelectorAll('[data-zh]').forEach(function(el) {
+    var val = l === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (val !== null) el.innerHTML = val;
+  });
+
+  if (document.getElementById('page-itinerary').style.display !== 'none') {
+    buildItinerary();
+  }
+  closeMenu();
+};
+
+/* ── Page navigation ── */
+const PAGES = ['home','transport','hotel','itinerary'];
+
+window.showSection = function(name) {
+  PAGES.forEach(function(p) {
+    var el = document.getElementById('page-' + p);
+    if (el) el.style.display = 'none';
+  });
+  var target = document.getElementById('page-' + name);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.remove('page-animated');
+    void target.offsetWidth;
+    target.classList.add('page-animated');
+  }
+
+  PAGES.forEach(function(p) {
+    var btn = document.getElementById('pnav-' + p);
+    if (btn) btn.classList.toggle('active', p === name);
+  });
+  if (name === 'itinerary') buildItinerary();
+
+  setTimeout(function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50);
+};
+
+/* ── i18n helper ── */
+function t(zh, en) { return currentLang === 'zh' ? zh : en; }
+function r(field) {
+  if (!field) return '';
+  if (typeof field === 'string') return field;
+  return field[currentLang] || field['zh'] || '';
+}
+
+/* ── 【全數還原】完美的 12 天行程原始數據 ── */
+const DAYS = [
+  {
+    day: 1, date: { zh: "2026/6/13（六）", en: "2026/6/13 (Sat)" }, city: { zh: "華沙", en: "Warszawa" },
+    gradient: ["#b8c8d8","#7a9ab5"],
+    spots: [
+      { name: { zh: "CI81 TPE → LHR 08:20", en: "CI81 TPE → LHR 08:20" }, addr: { zh: "飛行 15h 10m，抵達倫敦 16:30", en: "15h 10m flight, arrives London 16:30" }, noMap: true },
+      { name: { zh: "LO280 LHR → WAW 18:10", en: "LO280 LHR → WAW 18:10" }, addr: { zh: "轉機 1h 40m，抵達華沙 21:45", en: "Transit 1h 40m, arrives Warszawa 21:45" }, noMap: true },
+      { name: { zh: "前往民宿 4th Floor B&B", en: "Check-in: 4th Floor B&B" }, addr: "Smolna 16, Warszawa", mapUrl: "https://www.google.com/maps?q=place_id:ChIJL8zSs_fMHkcRdAjnoTFL5M8" }
+    ],
+    meals: [],
+    tickets: [], notes: [],
+    transit: { zh: "飛機 · 公車 or Bolt", en: "Flight · Bus or Bolt" }
+  },
+  {
+    day: 2, date: { zh: "2026/6/14（日）", en: "2026/6/14 (Sun)" }, city: { zh: "華沙", en: "Warszawa" },
+    gradient: ["#c8d5b8","#7aab8a"],
+    spots: [
+      { name: { zh: "瓦津基宮", en: "Łazienki Palace" }, addr: "Agrykola 1, Warszawa", hours: "10:00–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJP37zjB7NHkcR873Uas0o4bo" },
+      { name: { zh: "聖十字教堂", en: "Holy Cross Church" }, addr: "Krakowskie Przedmieście 3", hours: "06:00–20:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ3V9Vyl_MHkcR8kXRF_SzpXA" },
+      { name: { zh: "華沙大學圖書館天空花園", en: "BUW Library Rooftop Garden" }, addr: "Dobra 56/66", hours: "07:00–01:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJhVL4alzMHkcRKga7oYwiso4" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: "Green Caffè Nero", mapUrl: "https://www.google.com/maps/search/?api=1&query=plac+Trzech+Krzy%C5%BCy+10%2F14%2C+00-001+Warszawa" },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: "Sirenka", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ6aF2_kXNHkcRhBwA_E7fD48" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "GOŚCINIEC Polskie Pierogi", mapUrl: "https://www.google.com/maps?q=place_id:ChIJM2YI3mbMHkcRIun7sNWgzcg" }
+    ],
+    tickets: [{ zh: "60 PLN（瓦津基宮）", en: "60 PLN (Łazienki Palace)" }],
+    notes: [], transit: { zh: "公車 · 步行", en: "Bus · Walk" }
+  },
+  {
+    day: 3, date: { zh: "2026/6/15（一）", en: "2026/6/15 (Mon)" }, city: { zh: "華沙", en: "Warszawa" },
+    gradient: ["#d4c4b8","#b08a72"],
+    spots: [
+      { name: { zh: "波蘭猶太人歷史博物館", en: "POLIN Museum" }, addr: "Anielewicza 6", hours: "10:00–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJc7iVqXnMHkcRsDBEUEPaGuI" },
+      { name: { zh: "華沙甕城", en: "Warsaw Barbican" }, addr: "Nowomiejska 15/17", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ1_09oG_MHkcRRLW3mlq52Ng" },
+      { name: { zh: "聖若翰洗者聖殿總主教座堂", en: "St John's Archcathedral" }, addr: "Świętojańska 8", hours: "06:30–20:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ2xzwsmjMHkcRes5q1ZmuQL0" },
+      { name: { zh: "皇家城堡", en: "Royal Castle" }, addr: "plac Zamkowy 4", mapUrl: "https://www.google.com/maps?q=place_id:ChIJB1RFG2bMHkcRvslJ-0ahGSA" },
+      { name: { zh: "聖安妮教堂", en: "St Anne's Church" }, addr: "Krakowskie Przedmieście 68", hours: "07:00–19:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ8ReWQmbMHkcRQTGMVTINvYo" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: "Airbnb" },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: "Spice & You", mapUrl: "https://www.google.com/maps?q=place_id:ChIJJV5ALfLLHkcRgkaotnK3QpI" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "Restauracja Giovanni Rubino", mapUrl: "https://www.google.com/maps?q=place_id:ChIJQT6M5mbMHkcReYk1Ntx-0cg" }
+    ],
+    tickets: [{ zh: "45 PLN（猶太人歷史博物館）", en: "45 PLN (POLIN Museum)" }],
+    notes: [], transit: { zh: "公車 · 步行", en: "Bus · Walk" }
+  },
+  {
+    day: 4, date: { zh: "2026/6/16（二）", en: "2026/6/16 (Tue)" }, city: { zh: "克拉科夫", en: "Kraków" },
+    gradient: ["#c4b8d8","#7a6ab0"],
+    spots: [
+      { name: { zh: "搭火車前往克拉科夫", en: "Train to Kraków" }, addr: "10:28–13:19 · EIP 1304", noMap: true },
+      { name: { zh: "老城地下博物館", en: "Rynek Underground Museum" }, addr: "Rynek Główny 1, Kraków", hours: "10:00–15:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJERHICBJbFkcRo-dPAVreKqU" },
+      { name: { zh: "紡織會館", en: "Cloth Hall (Sukiennice)" }, addr: "Rynek Główny 3, Kraków", hours: "10:00–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ3Q97Bw5bFkcRc3GzJiVsH9A" },
+      { name: { zh: "聖母聖殿", en: "St Mary's Basilica" }, addr: "plac Mariacki 5, Kraków", hours: "11:30–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJd1A69RFbFkcRMr_ccTAeN90" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: "Airbnb" },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: "職業咖啡 (Żarówka Cafe)", mapUrl: "https://www.google.com/maps?q=place_id:ChIJDeD_0BFbFkcRX87RF4ZPJ6E" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "Tandoori Flame", mapUrl: "https://www.google.com/maps/search/?api=1&query=Zwierzyniecka+10%2C+31-102+Krak%C3%B3w" }
+    ],
+    tickets: [
+      { zh: "週二免費（地下博物館）", en: "Free on Tue (Underground)" },
+      { zh: "20 PLN（聖母聖殿）", en: "20 PLN (St Mary's)" }
+    ],
+    notes: [], transit: { zh: "火車 · 步行", en: "Train · Walk" }
+  },
+  {
+    day: 5, date: { zh: "2026/6/17（三）", en: "2026/6/17 (Wed)" }, city: { zh: "維利奇卡 → 克拉科夫", en: "Wieliczka → Kraków" },
+    gradient: ["#b8ccd8","#4a7a9a"],
+    spots: [
+      { name: { zh: "維利奇卡鹽礦", en: "Wieliczka Salt Mine" }, addr: "Daniłowicza 10, Wieliczka", hours: "08:00–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJS46BBdhDFkcRFbST_a5JJZc" },
+      { name: { zh: "瓦維爾城堡", en: "Wawel Royal Castle" }, addr: "Wawel 5, Kraków", hours: "09:00–17:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ9Rk2BW1bFkcRmKV_1sTfuaw" },
+      { name: { zh: "聖伯多祿聖保祿堂", en: "SS Peter & Paul Church" }, addr: "Grodzka 52A, Kraków", hours: "10:00–17:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJbWWu3RJbFkcRXGEhHFzCIvs" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: "Airbnb" },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: "Sztolnia Wieliczka", mapUrl: "https://www.google.com/maps?q=place_id:ChIJKQIM6BpBFkcRyzdhOHJISxQ" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "KuKu Taiwanese ", mapUrl: "https://www.google.com/maps?q=place_id:ChIJi02x0A1bFkcR4gz5T7ko2sU" }
+    ],
+    tickets: [
+      { zh: "22–35 PLN（城堡）", en: "22–35 PLN (Castle)" }
+    ],
+    notes: [
+      { zh: "參加 10:00 導覽(鹽礦)", en: "10:00 guided tour(salt mine)" },
+      { zh: "地底約 16–18°C，記得帶外套", en: "Underground 16–18°C, bring a jacket" }
+    ],
+    transit: { zh: "火車 · 步行", en: "Train · Walk" }
+  },
+  {
+    day: 6, date: { zh: "2026/6/18（四）", en: "2026/6/18 (Thu)" }, city: { zh: "奧斯威辛 → 克拉科夫", en: "Auschwitz → Kraków" },
+    gradient: ["#c8c0b8","#7a706a"],
+    spots: [
+      { name: { zh: "奧斯威辛集中營", en: "Auschwitz-Birkenau" }, addr: "Więźniów Oświęcimia 55, Oświęcim", hours: "17:00 close", mapUrl: "https://www.google.com/maps?q=place_id:ChIJof9NATK-FkcRxVMagtZz4eg" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: "Airbnb" },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: { zh: "自理", en: "Self-arranged" } },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "Taj Kraków Stare Miasto", mapUrl: "https://www.google.com/maps?q=place_id:ChIJXSn8kcZbFkcR3zPlq0ri6W4" }
+    ],
+    tickets: [],
+    notes: [
+      { zh: "參加 10:30 導覽", en: "10:30 guided tour" },
+      { zh: "隨身背包尺寸限制 A4 以下", en: "Bag size limit: A4 or smaller" }
+    ],
+    transit: { zh: "公車", en: "Bus" }
+  },
+  {
+    day: 7, date: { zh: "2026/6/19（五）", en: "2026/6/19 (Fri)" }, city: { zh: "克拉科夫 → 格但斯克", en: "Kraków → Gdańsk" },
+    gradient: ["#d4c8b0","#a08840"],
+    spots: [
+      { name: { zh: "Szeroka 廣場", en: "Szeroka Square" }, addr: "31-052 Kraków", mapUrl: "https://www.google.com/maps?q=place_id:ChIJcYvvKEBbFkcRsmWwy5ylS1M" },
+      { name: { zh: "舊猶太會堂", en: "Old Synagogue" }, addr: "Szeroka 24, Kraków", hours: "09:00–17:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJselQM0BbFkcRRNtlrwTACk4" },
+      { name: { zh: "基督聖體聖殿", en: "Corpus Christi Basilica" }, addr: "Bożego Ciała 26, Kraków", hours: "11:30–17:45", mapUrl: "https://www.google.com/maps?q=place_id:ChIJj_2nAmpbFkcReoonXcYqMw8" },
+      { name: { zh: "新廣場", en: "Nowy Square" }, addr: "plac Nowy, Kraków", mapUrl: "https://www.google.com/maps?q=place_id:ChIJS9p-XWpbFkcRXhV_sRNxxXE" },
+      { name: { zh: "飛往格但斯克", en: "Flight to Gdańsk" }, addr: { zh: "16:00 出發去機場", en: "Depart 16:00 to airport" } }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早午餐", en: "Brunch" }, name: "Charlotte", mapUrl: "https://www.google.com/maps/search/?api=1&query=plac+Szczepa%C5%84ski+2%2C+31-011+Krak%C3%B3w" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: { zh: "機場內享用", en: "Airport" }, noMap: true }
+    ],
+    tickets: [], notes: [],
+    transit: { zh: "電車 · 步行 · 飛機", en: "Tram · Walk · Flight" }
+  },
+  {
+    day: 8, date: { zh: "2026/6/20（六）", en: "2026/6/20 (Sat)" }, city: { zh: "索波特 → 格但斯克", en: "Sopot → Gdańsk" },
+    gradient: ["#b8d4c8","#3a8a6a"],
+    spots: [
+      { name: { zh: "士兵熊 Wojtek 雕像", en: "Wojtek Soldier Bear Statue" }, addr: "Kościuszki 1, Sopot", mapUrl: "https://www.google.com/maps?q=place_id:ChIJP3LA68cL_UYRUqvAc1wvLXg" },
+      { name: { zh: "Krzywy Domek 哈哈屋", en: "Krzywy Domek (Crooked House)" }, addr: "Monte Cassino 53, Sopot", mapUrl: "https://www.google.com/maps?q=place_id:ChIJsWNtyoAK_UYRmfBhtf6kdaQ" },
+      { name: { zh: "金門 & 皇家大道", en: "Golden Gate & Royal Road" }, addr: "Długa 1, Gdańsk", mapUrl: "https://www.google.com/maps?q=place_id:ChIJa8c2UZ5z_UYRi9V5DsHs7vY" },
+      { name: { zh: "聖母瑪利亞教堂", en: "St Mary's Church" }, addr: "Podkramarska 5, Gdańsk", hours: "08:00–17:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJ5ymnjZ9z_UYRDRWySR5hvo" },
+      { name: { zh: "琥珀街 & 摩特拉瓦河岸", en: "Amber St & Motława Riverbank" }, addr: "Gdańsk Old Town" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: { zh: "飯店內享用", en: "Hotel buffet" } },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: "Bar Przystań, Sopot", mapUrl: "https://www.google.com/maps?q=place_id:ChIJC-AqCewK_UYR9ShfM4fjUes" },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: "Restauracja Kubicki", mapUrl: "https://www.google.com/maps?q=place_id:ChIJy5EjGwtz_UYRgHDTY6JnUvg" }
+    ],
+    tickets: [{ zh: "18 PLN（登塔）", en: "18 PLN (Tower)" }],
+    notes: [], transit: { zh: "火車 · 步行", en: "Train · Walk" }
+  },
+  {
+    day: 9, date: { zh: "2026/6/21（日）", en: "2026/6/21 (Sun)" }, city: { zh: "馬爾堡 → 格但斯克", en: "Malbork → Gdańsk" },
+    gradient: ["#c8b8b0","#9a6050"],
+    spots: [
+      { name: { zh: "馬爾堡城堡", en: "Malbork Castle" }, addr: "Starościńska 1, Malbork", hours: "09:00–20:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJUxu-TAtZ_UYRln6bQfTjg3U" },
+      { name: { zh: "Montownia Food Hall", en: "Montownia Food Hall" }, addr: "Lisia Grobla 7, 80-860 Gdańsk", hours: "07:00–24:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJg8dsp35z_UYRYLOEqEkKcew" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: { zh: "飯店內享用", en: "Hotel buffet" } },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: { zh: "馬爾堡城堡內享用", en: "Lunch at Malbork Castle" }, noMap: true },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: { zh: "美食廣場享用", en: "Food Hall" }, noMap: true }
+    ],
+    tickets: [],
+    notes: [], transit: { zh: "火車 · 步行", en: "Train · Walk" }
+  },
+  {
+    day: 10, date: { zh: "2026/6/22（一）", en: "2026/6/22 (Mon)" }, city: { zh: "格但斯克 → 華沙", en: "Gdańsk → Warszawa" },
+    gradient: ["#b8c4d4","#5a6a9a"],
+    spots: [
+      { name: { zh: "Hala Targowa 室內市場", en: "Hala Targowa Market Hall" }, addr: "Pańska 1, 80-831 Gdańsk", hours: "08:00–17:00", mapUrl: "https://maps.google.com/?q=Hala+Targowa+Panska+1+Gdansk+Poland" },
+      { name: { zh: "琥珀博物館", en: "Amber Museum" }, addr: "Wielkie Młyny 16, Gdańsk", hours: "10:00–18:00", mapUrl: "https://www.google.com/maps?q=place_id:ChIJjVSrXp5z_UYRZjBYZZ9nbe0" },
+      { name: { zh: "聖凱瑟琳教堂", en: "St Catherine's Church" }, addr: "Profesorska 3, 80-856 Gdańsk", hours: "10:00–17:00", mapUrl: "https://www.google.com/maps/search/?api=1&query=Profesorska+3+80-856+Gdansk" },
+      { name: { zh: "琥珀祭壇教堂", en: "Amber Altar Church" }, addr: "Profesorska 17, Gdańsk", hours: "10:00–18:30", mapUrl: "https://maps.google.com/?q=Profesorska+17,+Gdansk,+Poland" },
+      { name: { zh: "搭火車返回華沙", en: "Train back to Warszawa" }, addr: "12:54–15:31 · EIP 5404", noMap: true },
+      { name: { zh: "金色梯田", en: "Złote Tarasy" }, addr: "Złota 59, 00-120 Warszawa", hours: "09:00–22:00", mapUrl: "https://www.google.com/maps/search/?api=1&query=Zlote+Tarasy+Warszawa" }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: { zh: "飯店內享用", en: "Hotel buffet" } },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: { zh: "火車上享用", en: "On the train" }, noMap: true },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: { zh: "金色梯田", en: "Złote Tarasy" }, mapUrl: "https://www.google.com/maps/search/?api=1&query=Zlote+Tarasy+Warszawa" }
+    ],
+    tickets: [{ zh: "週一免費（琥珀博物館）", en: "Free on Mon (Amber Museum)" }],
+    notes: [], transit: { zh: "步行 · 火車", en: "Walk · Train" }
+  },
+  {
+    day: 11, date: { zh: "2026/6/23（二）", en: "2026/6/23 (Tue)" }, city: { zh: "華沙機場", en: "Warszawa Airport" },
+    gradient: ["#d4ccc0","#9a907a"],
+    spots: [
+      { name: { zh: "飯店接駁前往機場", en: "Hotel shuttle to airport" }, addr: { zh: "早晨出發", en: "Morning departure" }, noMap: true },
+      { name: { zh: "LO223 WAW → VIE 07:15", en: "LO223 WAW → VIE 07:15" }, addr: { zh: "轉機 2h 50m", en: "Transit 2h 50m" }, noMap: true },
+      { name: { zh: "CI64 VIE → TPE 11:25", en: "CI64 VIE → TPE 11:25" }, addr: { zh: "轉機 2h 50m", en: "Transit 2h 50m" }, noMap: true }
+    ],
+    meals: [
+      { type: "breakfast", label: { zh: "早餐", en: "Breakfast" }, name: { zh: "機場內享用", en: "Airport" }, noMap: true },
+      { type: "lunch", label: { zh: "午餐", en: "Lunch" }, name: { zh: "機上", en: "In-flight" } },
+      { type: "dinner", label: { zh: "晚餐", en: "Dinner" }, name: { zh: "機上", en: "In-flight" } }
+    ],
+    tickets: [], notes: [],
+    transit: { zh: "飯店接駁 · 飛機", en: "Hotel shuttle · Flight" }
+  },
+  {
+    day: 12, date: { zh: "2026/6/24（三）", en: "2026/6/24 (Wed)" }, city: { zh: "回家", en: "Home" },
+    gradient: ["#c8d4b8","#6a9a60"],
+    spots: [
+      { name: { zh: "抵達台灣，回到溫暖的家", en: "Arrived home — Welcome back!" }, addr: "" }
+    ],
+    meals: [], tickets: [], notes: [],
+    transit: { zh: "—", en: "—" }
+  }
+];
+
+function iconTicket() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v2a2 2 0 0 0 0 4v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 0 0-4V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/></svg>`;
+}
+function iconNote() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+}
+function iconTransit() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M9 17l-2 4"/><path d="M15 17l2 4"/></svg>`;
+}
+
+/* ── 行程卡片生成邏輯（照片底圖完美還原） ── */
+function buildCard(d, idx) {
+  const [g1, g2] = d.gradient || ["#b8c8d8","#7a9ab5"];
+  const spotsHtml = d.spots.map(function(s, i) {
+    var addrStr = r(s.addr);
+    var meta = [s.hours].filter(Boolean).join(' · ');
+    
+    var hasMap = !s.noMap && (s.mapUrl || s.mapq || (addrStr && addrStr.length > 3 && !addrStr.match(/^\d{2}:\d{2}/)));
+    var actualQuery = s.mapq || addrStr || r(s.name);
+    var mapHref = s.mapUrl || ('https://maps.google.com/?q=' + encodeURIComponent(actualQuery));
+    if (mapHref.includes('place_id:')) {
+      mapHref = 'https://maps.google.com/?q=' + encodeURIComponent(r(s.name) + ' ' + (addrStr || ''));
+    }
+    
+    var mapBtn = hasMap ? '<a href="' + mapHref + '" target="_blank" class="itin-map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-zh="地圖" data-en="Map">' + t('地圖','Map') + '</span></a>' : '';
+    return '<div class="itin-spot-item"><div class="itin-spot-num">' + (i+1) + '</div><div class="itin-spot-info"><div class="itin-spot-name-row"><span class="itin-spot-name">' + r(s.name) + '</span>' + mapBtn + '</div>' +
+      (addrStr ? '<div class="itin-spot-meta">' + addrStr + (meta ? ' · ' + meta : '') + '</div>' : '') + '</div></div>';
+  }).join('');
+
+  var mealsHtml = '';
+  if (d.meals.length) {
+    mealsHtml = '<div><div class="itin-section-title">' + t('餐食','Meals') + '</div><div class="itin-meals-row">' +
+      d.meals.map(function(m) {
+        var mealName = r(m.name);
+        var skipMapNames = ['自理','self-arranged','機上','in-flight','機場','airport','機場內享用','飯店內享用','hotel buffet','airbnb'];
+        var isRealRestaurant = !m.noMap && mealName && !skipMapNames.some(function(skip){ return mealName.toLowerCase().trim().includes(skip.toLowerCase()); });
+        
+        var actualQuery = m.mapq || mealName;
+        var mealMapUrl = m.mapUrl || ('https://maps.google.com/?q=' + encodeURIComponent(actualQuery));
+        if (mealMapUrl.includes('place_id:')) {
+          mealMapUrl = 'https://maps.google.com/?q=' + encodeURIComponent(mealName);
+        }
+        
+        var mealMapBtn = isRealRestaurant ?
+'<a href="' + mealMapUrl + '" target="_blank" class="itin-map-btn" style="font-size:10px;padding:2px 6px 2px 5px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px;flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>' + t('地圖','Map') + '</span></a>' : '';
+        return '<div style="display:flex;align-items:center;gap:5px;"><div class="itin-meal-chip"><div class="itin-meal-dot ' + m.type + '"></div>' + r(m.label) + '｜' + mealName + '</div>' + mealMapBtn + '</div>';
+      }).join('') + '</div></div>';
+  }
+
+  var chips = d.tickets.map(function(tk) {
+    return '<div class="itin-info-chip ticket">' + iconTicket() + r(tk) + '</div>';
+  }).concat(d.notes.map(function(n) {
+    return '<div class="itin-info-chip note">' + iconNote() + r(n) + '</div>';
+  }));
+  var chipsHtml = chips.length ? '<div class="itin-info-row">' + chips.join('') + '</div>' : '';
+  
+  return '<div class="itin-card">' +
+    '<div class="itin-card-img"><div class="itin-card-img-inner" style="background: linear-gradient(135deg, ' + g1 + ' 0%, ' + g2 + ' 100%); background-image:url(\'day' + d.day + '.jpg\'); background-size:cover; background-position:center;"></div><div class="itin-card-img-overlay"></div><div class="itin-card-img-label"><div class="itin-day-badge"><span class="badge-day">DAY ' + d.day + '</span><span class="badge-date">' + r(d.date) + '</span><span>' + r(d.city) + '</span></div><div class="itin-transit-pill">' + iconTransit() + '<span>' + r(d.transit) + '</span></div></div></div>' +
+    '<div class="itin-card-body">' +
+    '<div><div class="itin-section-title">' + t('景點','Attractions') + '</div><div class="itin-spots-list">' + spotsHtml + '</div></div>' +
+    (d.meals.length ? '<div class="itin-divider"></div>' : '') +
+    mealsHtml +
+    (chips.length ? '<div class="itin-divider"></div>' : '') +
+    chipsHtml +
+    '</div>' +
+    '</div>';
+}
+
+function buildItinerary() {
+  var grid = document.getElementById('itin-grid');
+  if (grid) grid.innerHTML = DAYS.map(function(d, i) { return buildCard(d, i); }).join('');
+  observeFadeIn();
+}
+
+function observeFadeIn() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', function() {
+  PAGES.forEach(function(p) {
+    var el = document.getElementById('page-' + p);
+    if (el) el.style.display = (p === 'home') ? 'block' : 'none';
+  });
+
+  observeFadeIn();
+  
+  var header = document.getElementById('site-header');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 20) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('dropdown-menu');
+    var btn = document.getElementById('hamburger-btn');
+    if (!menu.contains(e.target) && !btn.contains(e.target) && menu.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+});
+</script>
+</body>
+</html>
